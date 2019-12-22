@@ -1,1 +1,3 @@
 # GitLab
+
+[Configuration](../-GitLab-Configuration)
