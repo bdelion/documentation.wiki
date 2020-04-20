@@ -23,27 +23,9 @@
 - https://gitlab.com/gitlab-org/gitlab-foss/blob/master/doc/user/markdown.md
 
 ## Synchroniser son local avec le distant
-1. récupérer toutes les données du repository remote
-    ```bash
-    git fetch --all
-    ```
-2. récupérer toutes les données des tags du remote
-    ```bash
-    git fetch --tags
-    ```
-3. suppression de toutes les branches remote qui n'existent plus
-    ```bash
-    git remote prune origin
-    ```
-4. récupération des évolutuions sur toutes les branches locales existantes
-    ```bash
-    git checkout xxx
-    git pull
-    ```
-5. suppression des vieilles branches locales
-    ```bash
-    git branch -vv | grep 'origin/.*: gone]' | awk '{print $1}' | xargs git branch -d
-    ```
+Pour gagner en temps, les commandes suivantes ont été remplacées par des `alias` Git :
+* `psynchro =  "!f() { git fetch --all; git fetch --tags; git remote prune origin; }; f"`
+* `bclean =  "!f() { git branch -vv | grep 'origin/.*: gone]' | awk '{print $1}' | xargs git branch -d; }; f"`
    * Liste des branches locales
         ```bash
         git branch -vv
@@ -56,6 +38,20 @@
         ```bash
         git branch -vv | grep 'origin/.*: gone]' | awk '{print $1}'
         ```
+
+1. récupérer toutes les données du repository remote, des tags du remote et suppression de toutes les branches remote qui n'existent plus
+    ```bash
+    git psynchro
+    ```
+2. récupération des évolutuions sur toutes les branches locales existantes
+    ```bash
+    git checkout xxx
+    git pull
+    ```
+3. suppression des vieilles branches locales
+    ```bash
+    git bclean
+    ```
 
 ## Suppression de son local de tous les tags remote qui n'existent plus
 :information\_source: https://stackoverflow.com/questions/1841341/remove-local-git-tags-that-are-no-longer-on-the-remote-repository/16311126
