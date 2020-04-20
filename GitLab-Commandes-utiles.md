@@ -23,9 +23,12 @@
 - https://gitlab.com/gitlab-org/gitlab-foss/blob/master/doc/user/markdown.md
 
 ## Synchroniser son local avec le distant
-Pour gagner en temps, les commandes suivantes ont été remplacées par des `alias` Git :
-* `psynchro =  "!f() { git fetch --all; git fetch --tags; git remote prune origin; }; f"`
-* `bclean =  "!f() { git branch -vv | grep 'origin/.*: gone]' | awk '{print $1}' | xargs git branch -d; }; f"`
+Pour gagner en temps, les commandes suivantes ont été remplacées par des `alias` Git globaux :
+```
+[alias]
+    psynchro =  "!f() { git fetch --all; git fetch --tags; git remote prune origin; }; f"
+    bclean =  "!f() { git branch -vv | grep 'origin/.*: gone]' | awk '{print $1}' | xargs git branch -d; }; f"
+```
    * Liste des branches locales
         ```bash
         git branch -vv
