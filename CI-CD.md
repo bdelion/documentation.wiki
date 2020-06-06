@@ -1,4 +1,4 @@
-# CI/CD
+# Continuous Integrations & Continuous Deployment
 
 ## CI/CD
 ### A lire
