@@ -20,6 +20,7 @@
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 ## Documentation
+- [Bien utiliser Git merge et rebase](https://delicious-insights.com/fr/articles/bien-utiliser-git-merge-et-rebase/)
 - https://gitlab.com/gitlab-org/gitlab-foss/blob/master/doc/user/markdown.md
 
 ## Synchroniser son local avec le distant
