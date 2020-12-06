@@ -1,5 +1,7 @@
 # Git & GitLab - Commandes utiles
 
+## TOC
+
 ## Table des matières
 - [Git & GitLab](#git--gitlab)
   - [Table des matières](#table-des-mati%c3%a8res)
@@ -8,6 +10,7 @@
   - [Suppression de son local de tous les tags remote qui n'existent plus](#suppression-de-son-local-de-tous-les-tags-remote-qui-nexistent-plus)
   - [Merger une branche sur une autre](#merger-une-branche-sur-une-autre)
   - [Pour faire le pull sur toutes les branches](#pour-faire-le-pull-sur-toutes-les-branches)
+  - [Corriger un commit incomplet ou en erreur](#corriger-un-commit-incomplet-ou-en-erreur)
   - [Rebase d'une branche](#rebase-dune-branche)
   - [Réécrire les commits précédents déjà pushés](#r%c3%a9%c3%a9crire-les-commits-pr%c3%a9c%c3%a9dents-d%c3%a9j%c3%a0-push%c3%a9s)
   - [Réécrire les commits précédents mais pas encore pushés](#r%c3%a9%c3%a9crire-les-commits-pr%c3%a9c%c3%a9dents-mais-pas-encore-push%c3%a9s)
@@ -81,6 +84,16 @@ Pour réaliser un merge du `master` sur la branche `develop`
     ```bash
     git branch -vv | grep 'origin/.*' | awk '{print $1}' | xargs git checkout | git pull
     ```
+
+## Corriger un commit incomplet ou en erreur
+
+https://about.gitlab.com/blog/2020/11/23/keep-git-history-clean-with-interactive-rebase/
+
+```
+git add {correction}
+git commit --fixup {id du commit à corriger}
+git rebase -i {id du commit précédent le commit à corriger} --autosquash
+```
 
 ## Rebase d'une branche 
 :warning: la branche que l'on cherche à rebaser ne doit pas avoir de tags ou release
